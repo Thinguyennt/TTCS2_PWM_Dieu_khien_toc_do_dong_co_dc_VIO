@@ -15,9 +15,7 @@ Dự án thiết kế mạch tạo xung PWM thuần phần cứng bằng ngôn n
 3. [Cấu trúc thư mục](#cấu-trúc-thư-mục)
 4. [Ánh xạ chân và đấu nối phần cứng](#ánh-xạ-chân-và-đấu-nối-phần-cứng)
 5. [Kết quả mô phỏng, Timing và thực nghiệm](#kết-quả-mô-phỏng-timing-và-thực-nghiệm)
-6. [So sánh kiến trúc với `pwm_core` (Lab 9)](#so-sánh-kiến-trúc-với-pwm_core-lab-9)
-7. [Hướng dẫn chạy nhanh trên kit Arty A7-35T](#hướng-dẫn-chạy-nhanh-trên-kit-arty-a7-35t)
-8. [Báo cáo PDF & Video demo](#báo-cáo-pdf--video-demo)
+6. [Báo cáo PDF & Video demo](#báo-cáo-pdf--video-demo)
 
 ---
 
@@ -147,31 +145,7 @@ Chạy mô phỏng `10 ms` (Radix `Unsigned Decimal`), mỗi mức `duty` giữ 
 
 ---
 
-## So sánh kiến trúc với `pwm_core` (Lab 9)
 
-| Tiêu chí | `pwm_generator` (Đề tài này) | `pwm_core` (Lab 9) |
-| :--- | :--- | :--- |
-| **Kiến trúc bộ đếm** | Bộ đếm modulo (`0` đến `99999`) | Bộ cộng dồn pha (NCO 32-bit, tràn ở $2^{32}$) |
-| **Thư viện VHDL** | `STD_LOGIC_1164` + `NUMERIC_STD` | Trộn cả `STD_LOGIC_UNSIGNED` (cũ) và `NUMERIC_STD` |
-| **Cạnh xung clock** | Cạnh lên (`rising_edge(clk)`) | Cạnh xuống (`clk'event and clk = '0'`) |
-| **Tần số PWM (100 MHz)** | Cố định `1 kHz` | Chỉnh động theo `period`: $f = f_{\text{clk}} \cdot \text{period} / 2^{32}$ |
-| **Độ phân giải `duty`** | `0`–`100` (nhập trực tiếp phần trăm) | 32-bit ($2^{32}$ mức) |
-| **Hành vi khi `duty = 0`** | Giữ `'0'` tuyệt đối (so sánh `<`) | Có thể lóe xung gai 1 nhịp clock (so sánh `<=`) |
-| **Flip-Flop ước tính** | ~18 FF | ~97 FF |
-
----
-
-## Hướng dẫn chạy nhanh trên kit Arty A7-35T
-
-1. Đấu nối Arty A7-35T với L298N, động cơ DC và nguồn ngoài `12V`; cắm cáp USB từ kit vào máy tính.
-2. Mở **Vivado Hardware Manager** → **Open Target** → **Auto Connect**.
-3. Nhấp chuột phải vào `xc7a35t_0` → **Program Device...**, chọn đồng thời **`design_1_wrapper.bit`** và **`design_1_wrapper.ltx`**, sau đó nhấn **Program**.
-4. Mở tab **`hw_vios`**, nhấn dấu **`+`** (*Add Probes*) → chọn bus `design_1_i/vio_0_probe_out0[7:0]` → chuột phải chọn **Radix** → **Unsigned Decimal**.
-5. Nhập lần lượt giá trị `0`, `20`, `50`, `70`, `100` rồi nhấn **Enter** để điều khiển tốc độ động cơ. Mở tab **`hw_ila_1`** → nhấn **Run Trigger Immediate** để chụp kiểm tra tín hiệu nội bộ.
-
-*(Để tái tạo lại Block Design từ đầu trên Vivado 2022.2: tạo project chọn chip `xc7a35ticsg324-1L`, thêm `rtl/pwm_generator.vhd`, `constraints/pinout.xdc`, `sim/tb_pwm_generator.vhd`, sau đó mở **Tcl Console** chạy lệnh `source scripts/design_1.tcl`.)*
-
----
 
 ## Báo cáo PDF & Video demo
 
