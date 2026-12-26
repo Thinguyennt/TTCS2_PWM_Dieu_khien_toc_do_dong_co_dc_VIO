@@ -1,0 +1,27 @@
+# Thu muc tam va file build cua Vivado
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+*.srcs/
+.Xil/
+*.jou
+*.log
+*.str
+*.dmp
+*.pb
+*.rpt
+*.dcp
+*.wdb
+*.backup.*
+
+# Giu lai bitstream va debug probe o thu muc goc
+!/design_1_wrapper.bit
+!/design_1_wrapper.ltx
+
+# File rac cua Windows / IDE
+Thumbs.db
+desktop.ini
+.vscode/
