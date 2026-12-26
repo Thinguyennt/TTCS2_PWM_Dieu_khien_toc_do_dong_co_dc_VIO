@@ -176,4 +176,4 @@ Chạy mô phỏng `10 ms` (Radix `Unsigned Decimal`), mỗi mức `duty` giữ 
 ## Báo cáo PDF & Video demo
 
 - **Báo cáo chi tiết (PDF):** [`docs/bao_cao_pwm_dc_fpga.pdf`](docs/bao_cao_pwm_dc_fpga.pdf)
-- **Video demo vận hành thực tế:** Chưa đính kèm — cập nhật đường dẫn Google Drive hoặc YouTube tại đây sau khi quay xong.
+- **Video demo vận hành thực tế:**https://drive.google.com/file/d/1QT9_a7K3nP1D3xZfgEkqsz1Atxvq25mD/view?usp=drive_link
