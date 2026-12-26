@@ -149,5 +149,5 @@ Chạy mô phỏng `10 ms` (Radix `Unsigned Decimal`), mỗi mức `duty` giữ 
 
 ## Báo cáo PDF & Video demo
 
-- **Báo cáo chi tiết (PDF):** docs/Bao cao PWM dieu khien toc do dong co DC tren FPGA.pdf
-- **Video demo vận hành thực tế:**https://drive.google.com/file/d/1QT9_a7K3nP1D3xZfgEkqsz1Atxvq25mD/view?usp=drive_link
+- **Báo cáo chi tiết (PDF):** [docs/Bao cao PWM dieu khien toc do dong co DC tren FPGA.pdf](docs/Bao%20cao%20PWM%20dieu%20khien%20toc%20do%20dong%20co%20DC%20tren%20FPGA.pdf)
+- **Video demo vận hành thực tế:** [Xem video trên Google Drive](https://drive.google.com/file/d/1QT9_a7K3nP1D3xZfgEkqsz1Atxvq25mD/view?usp=drive_link)
