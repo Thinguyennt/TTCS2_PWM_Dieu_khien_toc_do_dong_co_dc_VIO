@@ -1,7 +1,7 @@
 # Điều khiển tốc độ động cơ DC bằng xung PWM trên FPGA (cấu hình VIO)
 
 > **Học phần:** Thực tập cơ sở 2 (TTCS2) — Bộ môn Điện tử máy tính, Học viện Kỹ thuật Mật mã  
-> **Sinh viên thực hiện:** Nguyễn Trọng Thi — **Mã SV:** `DT070244` — **Lớp:** `C8D7`  
+> **Sinh viên thực hiện:** Nguyễn Trọng Thi — **Mã SV:** `DT070244`  
 > **Phần cứng & Phần mềm:** Digilent Arty A7-35T (`xc7a35ticsg324-1L`) | Vivado 2022.2 | Mạch cầu H L298N | Động cơ DC 12V
 
 Dự án thiết kế mạch tạo xung PWM thuần phần cứng bằng ngôn ngữ VHDL (tần số cố định **1 kHz** từ xung nhịp hệ thống **100 MHz**), điều chỉnh hệ số chu kỳ làm việc (**Duty Cycle `0`–`100%`**, bước `1%`) theo thời gian thực qua giao tiếp USB/JTAG bằng lõi IP **VIO**, giám sát tín hiệu nội bộ bằng **ILA**, và xuất xung ra chân `G13` (Pmod JA) để điều khiển tốc độ động cơ DC qua mạch cầu H **L298N**.
